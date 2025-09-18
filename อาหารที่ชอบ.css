@@ -1,0 +1,70 @@
+/* รูปแบบพื้นฐาน */
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f9f9f9;
+  margin: 0;
+  padding: 0;
+}
+
+/* ภาพและข้อความในบล็อก */
+.container {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  align-items: center;
+}
+
+.container img {
+  border-radius: 10px;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+}
+
+/* รูปแบบของภาพ */
+.container .left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.container .left img {
+  border-radius: 10px;
+  max-width: 100%;
+  height: auto;
+}
+
+.container .right {
+  flex: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.container .right .food-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.container .right .food-item img {
+  border-radius: 10px;
+  width: 150px;
+  height: auto;
+}
+
+.container .right .food-item p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* ข้อความ */
+h1 {
+  text-align: center;
+  color: #8B5E3C;
+  font-size: 24px;
+  margin-bottom: 20px;
+}

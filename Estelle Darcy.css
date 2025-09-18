@@ -1,0 +1,199 @@
+/* === styles.css — complete CSS for the layout in the screenshot === */
+
+/* Import recommended fonts (if you use HTML, include <link> or keep this @import) */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+:root{
+  --bg: #fbf7f0;           /* warm cream background */
+  --accent-brown: #8a5f3b; /* name & button */
+  --muted: #b89f88;        /* subtitle */
+  --button-text: #fff;
+  --line-black: #0b0b0b;
+  --page-padding: 6vw;
+}
+
+/* Reset basics */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:#222;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Page container: horizontal two-column feel with large left image */
+.page {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4vw;
+  min-height:100vh;
+  padding: var(--page-padding);
+}
+
+/* LEFT — large rounded/arched image area */
+.left-portrait {
+  flex:0 0 54vw;            /* occupy most of left side like screenshot */
+  height:84vh;
+  position:relative;
+  overflow:hidden;
+  /* create an arch / rounded capsule cut-out on left */
+  /* this shape approximates the screenshot: big rounded left edge and curved top */
+  border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+  background:linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));
+  box-shadow: 0 6px 30px rgba(0,0,0,0.06);
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+}
+
+/* Image inside — keep aspect and cover area, slight shift to show only left portion */
+.left-portrait img {
+  width: auto;
+  height:110%;
+  min-width:100%;
+  object-fit:cover;
+  transform: translateX(-8%) translateY(-2%);
+  display:block;
+  -webkit-user-drag: none;
+}
+
+/* Subtle film/dirty look like mirror smudges (decorative) */
+.left-portrait::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image: radial-gradient(ellipse at 10% 20%, rgba(255,255,255,0.03) 0, transparent 20%),
+                    radial-gradient(ellipse at 70% 80%, rgba(255,255,255,0.02) 0, transparent 18%);
+  pointer-events:none;
+}
+
+/* RIGHT — text, subtitle, button and line */
+.right-panel{
+  flex:0 0 36vw;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2.4rem;
+  padding-right:2vw;
+  transform: translateY(-3vh); /* slight vertical align to match screenshot */
+}
+
+/* Name (serif, large) */
+.name{
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(48px, 5.2vw, 96px); /* large scaling */
+  line-height:0.95;
+  color:var(--accent-brown);
+  font-weight:400;
+  letter-spacing:0.02em;
+  margin-bottom:0.2rem;
+}
+
+/* Subtitle (smaller, muted) */
+.subtitle{
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(16px, 1.6vw, 22px);
+  color:var(--muted);
+  font-weight:300;
+  margin-top: -4px;
+}
+
+/* Button */
+.cta {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px 34px;
+  background:var(--accent-brown);
+  color:var(--button-text);
+  border-radius:4px;
+  font-weight:500;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing:0.01em;
+  text-decoration:none;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.06) inset;
+  border: none;
+  cursor:pointer;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+
+/* Hover */
+.cta:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(138,95,59,0.12);
+}
+
+/* Decorative horizontal line with arrow (bottom of right column) */
+.separator {
+  width:100%;
+  margin-top: 1.4rem;
+  display:block;
+  position:relative;
+  height:28px; /* gives room for arrow at right */
+}
+
+/* actual visible line */
+.separator .line {
+  height:4px;
+  width:100%;
+  background:var(--line-black);
+  border-radius:2px;
+  position:absolute;
+  left:0;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+/* arrow head at far right */
+.separator .line::after{
+  content:"";
+  position:absolute;
+  right:-18px; /* place arrow outside line end */
+  top:50%;
+  transform:translateY(-50%) rotate(0deg);
+  border: 7px solid transparent;
+  border-left-color: var(--line-black);
+  margin-left:2px;
+  filter: drop-shadow(0 1px 0 rgba(0,0,0,0.06));
+}
+
+/* Small responsive layout adjustments */
+@media (max-width:1200px){
+  .page { padding:5vw; gap:3.2vw; }
+  .left-portrait { flex-basis: 58vw; height:72vh; }
+  .right-panel { flex-basis:34vw; }
+}
+
+@media (max-width:900px){
+  /* stack vertically on small screens */
+  .page{
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:6vw 6vw 10vw;
+    gap:3.6rem;
+  }
+  .left-portrait{
+    width:86vw;
+    flex-basis:auto;
+    height:56vw;
+    border-radius: 50% / 20%;
+  }
+  .right-panel{
+    width:86vw;
+    align-items:center;
+    text-align:center;
+    transform: translateY(0);
+  }
+  .name{ font-size: clamp(36px, 7vw, 56px); }
+  .subtitle{ font-size:16px; }
+  .separator{ display:none; } /* hide long decorative line on mobile */
+}
+
+/* Utility: visually-centered container (if needed for HTML) */
+.container { max-width:1600px; margin:0 auto; }
+
+/* End of CSS */

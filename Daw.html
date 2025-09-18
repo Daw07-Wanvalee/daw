@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Profile Card - แบบภาพ</title>
+
+<!-- ฟอนต์: Playfair Display (หัวเรื่อง) และ Kanit (ภาษาไทย) -->
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#fbf6ef;         /* พื้น */
+    --accent:#a77a4a;     /* สีน้ำตาลทองสำหรับกรอบ/หัวข้อ */
+    --text:#6b4f3a;       /* สีตัวอักษรหลัก */
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Kanit", system-ui, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  .wrap{
+    max-width:1200px;
+    margin:40px auto;
+    padding:48px 56px;
+    display:flex;
+    align-items:flex-start;
+    gap:48px;
+  }
+
+  /* ส่วนรูป arch (โค้งบน) */
+  .photo-wrap{
+    position:relative;
+    width:520px;    /* ปรับขนาดตามต้องการ */
+    min-width:320px;
+  }
+
+  /* ดาวซ้ายบน */
+  .shooting-star{
+    position:absolute;
+    left:-30px;
+    top:-20px;
+    width:120px;
+    height:120px;
+    z-index:5;
+    transform:rotate(-10deg);
+    pointer-events:none;
+  }
+
+  .photo-frame{
+    width:100%;
+    height:560px;
+    border-radius: 260px 260px 0 0 / 260px 260px 0 0; /* โค้งแบบ arch */
+    overflow:hidden;
+    border:6px solid var(--accent);
+    background: #fff;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.03);
+  }
+
+  .photo-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    /* ปรับคอนทราสต์และเบลอเล็กน้อยให้เหมือนภาพจริง */
+    filter: contrast(0.98) saturate(0.95);
+  }
+
+  /* ข้อความด้านขวา */
+  .info{
+    flex:1;
+    padding-top:8px;
+  }
+
+  .title{
+    font-family: "Playfair Display", serif;
+    font-size:72px;
+    margin:0 0 6px 0;
+    color:var(--accent);
+    line-height:0.9;
+    letter-spacing:1px;
+  }
+
+  .subtitle{
+    margin:0 0 26px 0;
+    font-size:22px;
+    color:var(--text);
+    opacity:0.95;
+  }
+
+  .list{
+    font-size:20px;
+    line-height:2.0;
+    margin-bottom:26px;
+    color:var(--text);
+  }
+
+  .list b{
+    display:block;
+    font-weight:600;
+    margin-bottom:6px;
+  }
+
+  .name-big{
+    font-family: "Playfair Display", serif;
+    font-size:56px;
+    margin:18px 0 0 0;
+    color:var(--accent);
+    letter-spacing:1px;
+  }
+
+  .name-small{
+    font-family: "Playfair Display", serif;
+    font-size:22px;
+    margin-top:6px;
+    color:var(--text);
+    opacity:0.9;
+  }
+
+  /* เส้นล่างและลูกศร */
+  .bottom-line{
+    margin-top:34px;
+    height:6px;
+    width:80%;
+    max-width:560px;
+    position:relative;
+  }
+
+  .bottom-line::before{
+    content:"";
+    display:block;
+    height:4px;
+    background:#000;
+    width:100%;
+    position:absolute;
+    top:6px;
+    left:0;
+    opacity:0.85;
+  }
+
+  .arrow{
+    position:absolute;
+    right:-12px;
+    top:-2px;
+    width:28px;
+    height:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  /* ปรับสเกลสำหรับหน้าจอเล็ก */
+  @media (max-width:980px){
+    .wrap{flex-direction:column; align-items:center; padding:28px}
+    .photo-wrap{width:86%}
+    .info{width:90%; text-align:center}
+    .title{font-size:48px}
+    .name-big{font-size:44px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="photo-wrap">
+    <!-- ดาว shooting -->
+    <svg class="shooting-star" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g" x1="0" x2="1">
+          <stop offset="0" stop-color="#f7d37a"/>
+          <stop offset="1" stop-color="#f0bf5a"/>
+        </linearGradient>
+      </defs>
+      <!-- ดาว -->
+      <path fill="url(#g)" d="M100 18 L116 72 L174 72 L126 106 L142 160 L100 126 L58 160 L74 106 L26 72 L84 72 Z"/>
+      <!-- แถบแสงยิง -->
+      <path d="M30 30 C70 18 110 10 150 8" stroke="#e8b75d" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.9" transform="translate(-20,30) rotate(-6 100 50)"/>
+      <path d="M30 30 C70 18 110 10 150 8" stroke="#f1d58a" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.8" transform="translate(-10,20) rotate(-6 100 50)"/>
+    </svg>
+
+    <div class="photo-frame">
+      <!-- เปลี่ยน src ไปเป็นรูปของคุณ -->
+      <img src="nm2.jpg" alt="profile photo">
+    </div>
+  </div>
+
+  <div class="info">
+    <h1 class="title">Daw</h1>
+    <div class="subtitle">โรงเรียนเตรียมอุดม สุวินทวงศ์</div>
+
+    <div class="list">
+      <div><b>อายุ</b>18</div>
+      <div><b>ชอบสี</b> ชมพู สีขาว</div>
+      <div><b>มีเพื่อนสนิท</b> 2 คน</div>
+      <div style="margin-top:8px;"><b>ชอบ</b> แมว<br><b>ไม่ชอบ</b> หมา</div>
+    </div>
+
+    <div class="name-big">Wanwaree</div>
+    <div class="name-small">Phuthet</div>
+
+    <div class="bottom-line" aria-hidden="true">
+      <div class="arrow">
+        <!-- ลูกศร -->
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 12h18" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+          <path d="M16 6l6 6-6 6" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

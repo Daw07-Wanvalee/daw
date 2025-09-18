@@ -1,0 +1,256 @@
+/* ---------------------------
+  ตัวอย่างโครงสร้าง HTML (ย่อ) 
+  ใช้คลาสตามนี้กับ CSS ด้านล่าง
+---------------------------
+<div class="profile-card">
+  <div class="decor-star" aria-hidden="true"></div>
+
+  <div class="left">
+    <div class="photo-arch">
+      <img src="photo.jpg" alt="profile" class="profile-photo"/>
+    </div>
+  </div>
+
+  <div class="right">
+    <h1 class="name-large">Daw</h1>
+    <p class="school">โรงเรียนเตรียมอุดม สุวินทวงศ์</p>
+
+    <ul class="info-list">
+      <li>อายุ 18</li>
+      <li>ชอบสี ชมพู สีขาว</li>
+      <li>มีเพื่อนสนิท 2 คน</li>
+      <li>ชอบ แมว / ไม่ชอบ หมา</li>
+    </ul>
+
+    <div class="signature">
+      <span class="fname">Wanwaree</span>
+      <span class="lname">Phuthet</span>
+    </div>
+
+    <div class="arrow-line" aria-hidden="true"></div>
+  </div>
+</div>
+*/
+
+/* ===========================
+   CSS เริ่มต้น — ไฟล์ทั้งหมด
+   =========================== */
+
+:root{
+  --bg: #FBF7EE;           /* พื้นหลังครีมอ่อน */
+  --brown: #8a5b38;        /* ข้อความและเส้น */
+  --accent: #d9b07a;       /* ขอบ/ไฮไลต์ */
+  --muted: #8f6f52;        /* ข้อความรอง */
+  --card-max-width: 1280px;
+  --gutter: 36px;
+  --radius-arch: 56% 56% 0 0 / 70% 70% 0 0;
+  --shadow: 0 6px 18px rgba(0,0,0,0.03);
+}
+
+/* เบื้องต้น - รีเซ็ตเล็กน้อย */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Noto Sans Thai", "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--brown);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding:40px 24px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+
+/* Profile card container */
+.profile-card{
+  width:100%;
+  max-width:var(--card-max-width);
+  display:grid;
+  grid-template-columns: 480px 1fr;
+  gap: var(--gutter);
+  align-items:start;
+  padding:40px;
+  background:transparent; /* ให้ดูเหมือนฝังในพื้นหลัง */
+}
+
+/* ซ้าย: รูปและตกแต่ง */
+.left{ position:relative; display:flex; justify-content:flex-start; align-items:flex-start; }
+
+/* ดาว / การ์ตูน shooting star */
+.decor-star{
+  position:absolute;
+  left:-10px;
+  top:-14px;
+  width:120px;
+  height:120px;
+  pointer-events:none;
+  z-index:1;
+  transform:rotate(-12deg);
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,0.03));
+}
+.decor-star::before{
+  content: "";
+  display:block;
+  width:100%;
+  height:100%;
+  background:
+    radial-gradient(circle at 15% 25%, rgba(255,255,255,0.08) 0 8%, transparent 9%),
+    linear-gradient(135deg, var(--accent) 0 60%, transparent 61%);
+  -webkit-mask:
+    radial-gradient(circle at 52% 42%, black 0 30%, transparent 31%) ,
+    linear-gradient(90deg, black 40%, transparent 41%);
+  border-radius:18%;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 38%, 69% 62%, 82% 100%, 50% 78%, 18% 100%, 31% 62%, 0% 38%, 38% 38%);
+  opacity:0.95;
+}
+
+/* กรอบรูปทรงโค้ง (arch) */
+.photo-arch{
+  width:420px;
+  height:560px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+  border-radius: var(--radius-arch);
+  overflow:hidden;
+  border:4px solid rgba(138,91,56,0.12);
+  box-shadow: var(--shadow);
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding-top:12px;
+  position:relative;
+  z-index:2;
+}
+
+/* รูปภายใน */
+.profile-photo{
+  display:block;
+  width:100%;
+  height:calc(100% - 0px);
+  object-fit:cover;
+  object-position:center 12%;
+  transform:translateY(0);
+  transition: transform .3s ease;
+  /* เพิ่มขอบด้านในอ่อน ๆ สีทอง */
+  box-shadow: inset 0 0 0 6px rgba(217,176,122,0.06);
+}
+
+/* ขวา: ข้อความรายละเอียด */
+.right{
+  padding:26px 14px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  gap:22px;
+}
+
+/* ชื่อใหญ่ */
+.name-large{
+  margin:0;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size:72px;
+  line-height:0.95;
+  color:var(--brown);
+  letter-spacing:1px;
+  font-weight:600;
+  margin-top:18px;
+}
+
+/* โรงเรียนใต้ชื่อ */
+.school{
+  margin:6px 0 0 0;
+  color:var(--muted);
+  font-size:22px;
+  font-weight:500;
+  letter-spacing:0.2px;
+  margin-bottom:10px;
+}
+
+/* รายการข้อมูล */
+.info-list{
+  list-style:none;
+  padding:0;
+  margin:8px 0 0 0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  color:var(--muted);
+  font-size:20px;
+  line-height:1.45;
+  font-weight:600;
+}
+.info-list li{
+  /* ทำให้มีแรเงาอ่อนที่ขอบซ้ายเล็กน้อย */
+  padding-left:6px;
+}
+
+/* ชื่อเต็มด้านล่าง (signature style) */
+.signature{
+  margin-top:24px;
+  display:flex;
+  align-items:baseline;
+  gap:18px;
+  justify-content:flex-start;
+}
+.signature .fname{
+  font-family: "Playfair Display", Georgia, serif;
+  font-size:54px;
+  color:var(--brown);
+  font-weight:600;
+  line-height:0.9;
+}
+.signature .lname{
+  font-size:20px;
+  color:var(--muted);
+  margin-left:8px;
+  transform:translateY(8px);
+}
+
+/* เส้นลูกศรด้านล่าง */
+.arrow-line{
+  margin-top:18px;
+  height:3px;
+  background:linear-gradient(90deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.85) 100%);
+  width:80%;
+  position:relative;
+  border-radius:2px;
+  align-self:flex-start;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.06);
+}
+.arrow-line::after{
+  content:"";
+  position:absolute;
+  right:-14px;
+  top:50%;
+  transform:translateY(-50%);
+  width:0;
+  height:0;
+  border-top:8px solid transparent;
+  border-bottom:8px solid transparent;
+  border-left:14px solid var(--brown);
+}
+
+/* ปรับให้ดูดีบนหน้าจอเล็ก */
+@media (max-width: 960px){
+  .profile-card{
+    grid-template-columns: 1fr;
+    gap:22px;
+    padding:24px;
+  }
+  .left{ order:0; justify-content:center;}
+  .photo-arch{ width:320px; height:420px; margin:0 auto; }
+  .name-large{ font-size:46px; text-align:center; }
+  .school{ text-align:center; }
+  .right{ align-items:center; text-align:center; padding:0; }
+  .arrow-line{ width:60%; margin-left:auto; margin-right:auto; }
+  .signature{ justify-content:center; }
+}
+
+/* เพิ่มเอฟเฟกต์เล็กน้อยเมื่อ hover (ไม่จำเป็นแต่สวย) */
+.photo-arch:hover .profile-photo{
+  transform:scale(1.02);
+}
+
+/* Accessibility small tweaks */
+.profile-photo, .decor-star{ user-select:none; -webkit-user-drag:none; }
